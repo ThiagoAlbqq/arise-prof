@@ -76,7 +76,6 @@
       inset: 0;
       background-color: var(--bg-dark);
       z-index: 9990;
-      /* Fica abaixo do botão de menu/navbar */
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -148,11 +147,12 @@
 
     /* --- SESSÃO 2: TEXTOS EMPILHADOS --- */
     .writing-text {
-      font-size: clamp(2rem, 8vw, 5.5rem);
-      /* Ajustado para caber bem no mobile */
+      /* CORREÇÃO APLICADA AQUI: clamp configurado para nunca vazar no mobile */
+      font-size: clamp(1rem, 4.5vw, 5.5rem);
       color: rgba(255, 255, 255, 0.08);
       position: relative;
       white-space: nowrap;
+      /* Mantém em uma linha para o efeito GSAP funcionar perfeito */
       margin-bottom: 0.2rem;
       letter-spacing: -0.02em;
     }
@@ -198,7 +198,6 @@
       border: 1px solid rgba(255, 255, 255, 0.03);
       border-radius: 20px;
       padding: 2.5rem;
-      /* Padding reduzido no mobile */
       position: relative;
       overflow: hidden;
       backdrop-filter: blur(20px);
@@ -273,7 +272,6 @@
       box-shadow: 0 15px 30px rgba(139, 92, 246, 0.3);
     }
 
-    /* Botão Menu Hamburger */
     .hamburger-line {
       transition: all 0.3s ease;
     }
@@ -355,7 +353,7 @@
 
     <section id="statement-section"
       class="min-h-[100dvh] flex items-center justify-center px-6 md:px-10 overflow-hidden">
-      <div class="flex flex-col items-start w-full max-w-6xl">
+      <div class="flex flex-col items-start w-full max-w-6xl overflow-hidden">
         <h2 class="statement-line writing-text font-serif" id="line-1">
           A experiência começa <span class="highlight">agora.</span>
           <span class="fill-layer" id="fill-1">A experiência começa <span class="highlight">agora.</span></span>
@@ -495,7 +493,6 @@
   </footer>
 
   <script>
-    // 1. LENIS SMOOTH SCROLL (Desativado em telas touch muito pequenas para evitar conflitos nativos)
     const isTouch = window.matchMedia("(pointer: coarse)").matches;
     let lenis;
 
@@ -511,7 +508,6 @@
       requestAnimationFrame(raf);
     }
 
-    // 2. MENU MOBILE LOGIC
     const menuToggle = document.getElementById('menu-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
     const lines = document.querySelectorAll('.hamburger-line');
@@ -524,8 +520,8 @@
         mobileMenu.classList.add('active');
         lines[0].style.transform = 'translateY(3.5px) rotate(45deg)';
         lines[1].style.transform = 'translateY(-3.5px) rotate(-45deg)';
-        if (lenis) lenis.stop(); // Bloqueia scroll no PC
-        document.body.style.overflow = 'hidden'; // Bloqueia scroll no Mobile
+        if (lenis) lenis.stop();
+        document.body.style.overflow = 'hidden';
       } else {
         mobileMenu.classList.remove('active');
         lines[0].style.transform = 'none';
@@ -538,7 +534,6 @@
     menuToggle.addEventListener('click', toggleMenu);
     mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
 
-    // 3. CURSOR CUSTOMIZADO (Apenas se tiver mouse)
     if (window.matchMedia("(min-width: 1025px)").matches) {
       const cursor = document.getElementById('cursor');
       const hoverables = document.querySelectorAll('a, button, .interactive-hover');
@@ -557,7 +552,6 @@
         el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
       });
 
-      // EFEITO DE LUZ NOS CARDS BENTO
       document.getElementById("cards-container").onmousemove = e => {
         for (const card of document.getElementsByClassName("bento-card")) {
           const rect = card.getBoundingClientRect(),
@@ -569,10 +563,8 @@
       }
     }
 
-    // 4. GSAP MATCHMEDIA & ANIMAÇÕES
     gsap.registerPlugin(ScrollTrigger);
 
-    // Timeline do Preloader e Hero
     const tlPreload = gsap.timeline();
     if (lenis) lenis.stop();
     else document.body.style.overflow = 'hidden';
@@ -607,7 +599,6 @@
         "-=1.0"
       );
 
-    // MATCHMEDIA: Ajusta animações com base no tamanho da tela
     let mm = gsap.matchMedia();
 
     mm.add({
@@ -616,7 +607,6 @@
     }, (context) => {
       let { isDesktop, isMobile } = context.conditions;
 
-      // STORYTELLING EMPILHADO
       gsap.set(".statement-line", { y: isMobile ? 30 : 60, opacity: 0 });
 
       const tlStatement = gsap.timeline({
@@ -624,7 +614,7 @@
           trigger: "#statement-section",
           pin: true,
           start: "center center",
-          end: isMobile ? "+=100%" : "+=150%", // Mais curto no mobile
+          end: isMobile ? "+=100%" : "+=150%",
           scrub: 1.5
         }
       });
@@ -640,7 +630,6 @@
         .to("#fill-3", { width: "100%", duration: 2, ease: "none" })
         .to("#fill-3", { borderRightColor: "transparent", duration: 0.1 });
 
-      // BENTO CARDS REVEAL (Menos exagero no mobile)
       gsap.fromTo(".bento-card",
         { y: isMobile ? 40 : 80, opacity: 0, scale: isMobile ? 1 : 0.95 },
         {
@@ -657,10 +646,9 @@
         }
       );
 
-      return () => { }; // Cleanup function
+      return () => { };
     });
 
-    // TEXTOS GERAIS REVEAL (Fora do matchMedia)
     gsap.utils.toArray('.reveal').forEach(elem => {
       gsap.fromTo(elem,
         { y: 40, opacity: 0, filter: "blur(5px)" },
@@ -678,7 +666,6 @@
       );
     });
 
-    // CTA CARD REVEAL
     gsap.fromTo(".reveal-cta",
       { y: 60, opacity: 0, rotateX: 5 },
       {
