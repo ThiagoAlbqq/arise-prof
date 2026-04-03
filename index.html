@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Inter:wght@400;700;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Inter:wght@300;400;700;900&display=swap"
     rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -20,7 +20,7 @@
   <style>
     :root {
       --arise-purple: #8b5cf6;
-      --bg-dark: #050505;
+      --bg-dark: #030303;
     }
 
     body {
@@ -30,6 +30,66 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      cursor: none;
+    }
+
+    /* --- CURSOR CUSTOMIZADO --- */
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      background-color: #fff;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      mix-blend-mode: difference;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s, background-color 0.3s;
+    }
+
+    .custom-cursor.hovered {
+      width: 60px;
+      height: 60px;
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    @media (max-width: 1024px) {
+      body {
+        cursor: auto;
+      }
+
+      .custom-cursor {
+        display: none;
+      }
+    }
+
+    /* --- TEXTURA CINEMATOGRÁFICA (NOISE) --- */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* --- PRELOADER --- */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-dark);
+      z-index: 100000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preloader-text-wrapper {
+      overflow: hidden;
     }
 
     .font-serif {
@@ -41,7 +101,7 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      filter: hue-rotate(250deg) saturate(1.4) brightness(0.65);
+      filter: hue-rotate(250deg) saturate(1.2) brightness(0.7);
     }
 
     .hero-bg-container video,
@@ -49,27 +109,32 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transform: scale(1.05);
     }
 
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to bottom, transparent 0%, var(--bg-dark) 100%);
+      background: radial-gradient(circle at center, transparent 0%, rgba(3, 3, 3, 0.8) 100%),
+        linear-gradient(to bottom, transparent 0%, var(--bg-dark) 100%);
     }
 
     .text-gradient {
-      background: linear-gradient(135deg, #fff 20%, var(--arise-purple) 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #b490f5 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
     }
 
     /* --- SESSÃO 2: TEXTOS EMPILHADOS --- */
     .writing-text {
-      font-size: clamp(2rem, 5vw, 4.5rem);
-      color: rgba(255, 255, 255, 0.15);
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      color: rgba(255, 255, 255, 0.08);
       position: relative;
       white-space: nowrap;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.2rem;
+      letter-spacing: -0.02em;
     }
 
     .writing-text span.fill-layer {
@@ -80,7 +145,7 @@
       width: 0%;
       overflow: hidden;
       white-space: nowrap;
-      border-right: 4px solid var(--arise-purple);
+      border-right: 2px solid var(--arise-purple);
     }
 
     .highlight {
@@ -92,14 +157,14 @@
     .bento-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.5rem;
+      gap: 1rem;
       width: 100%;
     }
 
     @media (min-width: 1024px) {
       .bento-grid {
         grid-template-columns: repeat(3, 1fr);
-        grid-template-rows: repeat(2, 280px);
+        grid-template-rows: repeat(2, 300px);
       }
 
       .bento-large {
@@ -109,41 +174,47 @@
     }
 
     .bento-card {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: 20px;
       padding: 3rem;
       position: relative;
       overflow: hidden;
-      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(20px);
       opacity: 1;
     }
 
-    .bento-card:hover {
-      border-color: rgba(139, 92, 246, 0.4);
-      transform: translateY(-8px);
-      background: rgba(255, 255, 255, 0.04);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(139, 92, 246, 0.05);
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(139, 92, 246, 0.06), transparent 40%);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
     }
 
     .bento-icon {
       position: absolute;
-      opacity: 0.05;
-      transition: 0.5s;
+      opacity: 0.03;
+      transition: 0.8s cubic-bezier(0.19, 1, 0.22, 1);
       pointer-events: none;
     }
 
     .bento-card:hover .bento-icon {
-      opacity: 0.15;
-      transform: scale(1.05);
+      opacity: 0.1;
+      transform: scale(1.1) rotate(-5deg);
     }
 
     /* --- FORMULÁRIO/CTA --- */
     .prive-card {
-      background: rgba(255, 255, 255, 0.02);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
       border: 1px solid rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(20px);
+      backdrop-filter: blur(30px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
     }
 
     .btn-prive {
@@ -151,18 +222,20 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      background: var(--arise-purple);
-      color: white;
+      background: #ffffff;
+      color: #000000;
       padding: 1.2rem 2.5rem;
-      font-weight: 800;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 2px;
-      border-radius: 4px;
-      transition: all 0.4s ease;
+      letter-spacing: 1px;
+      border-radius: 100px;
+      transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
     }
 
     .btn-prive:hover {
-      transform: translateY(-5px);
+      background: var(--arise-purple);
+      color: white;
+      transform: translateY(-4px);
       box-shadow: 0 15px 30px rgba(139, 92, 246, 0.3);
     }
   </style>
@@ -170,13 +243,23 @@
 
 <body>
 
+  <div class="custom-cursor" id="cursor"></div>
+  <div class="noise-overlay"></div>
+
+  <div class="preloader" id="preloader">
+    <div class="preloader-text-wrapper">
+      <div class="font-serif italic text-4xl tracking-widest text-white/80" id="preloader-text">Arise Privé.</div>
+    </div>
+  </div>
+
   <header
-    class="fixed top-0 w-full z-50 px-6 md:px-10 py-8 flex justify-between items-center mix-blend-difference pointer-events-none">
-    <div class="font-serif text-3xl italic font-bold pointer-events-auto">
-      Arise <span class="text-[10px] tracking-[0.6em] uppercase opacity-60 ml-2 font-sans not-italic">Privé</span>
+    class="fixed top-0 w-full z-50 px-6 md:px-12 py-10 flex justify-between items-center mix-blend-difference pointer-events-none">
+    <div class="font-serif text-3xl italic font-normal pointer-events-auto interactive-hover">
+      Arise <span
+        class="text-[9px] tracking-[0.6em] uppercase opacity-50 ml-3 font-sans not-italic font-bold">Privé</span>
     </div>
     <a href="#ctaSection"
-      class="text-[10px] uppercase tracking-[0.4em] font-bold border border-white/20 px-6 py-2 rounded-full hover:bg-white hover:text-black transition-all pointer-events-auto">
+      class="text-[9px] uppercase tracking-[0.3em] font-bold border border-white/20 px-6 py-3 rounded-full hover:bg-white hover:text-black transition-all pointer-events-auto interactive-hover duration-500">
       Join the Circle
     </a>
   </header>
@@ -184,30 +267,36 @@
   <main>
     <section class="relative h-[100dvh] w-full flex items-center justify-center px-6 md:px-10 overflow-hidden">
       <div class="hero-bg-container">
-        <video autoplay loop muted playsinline poster="bg-hero.webp">
+        <video autoplay loop muted playsinline poster="bg-hero.webp" class="video-zoom">
           <source src="video-hero.mp4" type="video/mp4">
         </video>
         <div class="hero-overlay"></div>
       </div>
 
-      <div class="container mx-auto z-10 flex flex-col items-center text-center mt-12">
-        <h1 class="text-6xl md:text-8xl lg:text-[10rem] font-black leading-[0.8] mb-6 tracking-tighter flex flex-col">
-          <span class="hero-anim block">ARISE</span>
-          <span class="hero-anim block text-gradient font-serif italic font-normal">Privé.</span>
+      <div class="container mx-auto z-10 flex flex-col items-center text-center mt-16">
+        <h1
+          class="text-6xl md:text-8xl lg:text-[11rem] font-black leading-[0.85] mb-8 tracking-tighter flex flex-col uppercase">
+          <span class="hero-anim block overflow-hidden pb-2">
+            <span class="inline-block translate-y-full hero-text-inner">ARISE</span>
+          </span>
+          <span class="hero-anim block overflow-hidden pb-6">
+            <span
+              class="inline-block translate-y-full hero-text-inner text-gradient font-serif italic font-normal capitalize pr-4">Privé.</span>
+          </span>
         </h1>
 
-        <p class="hero-anim text-gray-300 text-lg md:text-xl max-w-xl mb-10 font-light leading-relaxed">
+        <p class="hero-anim text-white/50 text-base md:text-xl max-w-lg mb-12 font-light leading-relaxed">
           Exclusividade mineira. Curadoria ultra-limitada para quem domina o próprio movimento.
         </p>
 
-        <div class="hero-anim">
+        <div class="hero-anim interactive-hover">
           <a href="#statement-section" class="btn-prive">Iniciar Experiência</a>
         </div>
       </div>
     </section>
 
     <section id="statement-section" class="min-h-[100dvh] flex items-center justify-center px-6 md:px-10">
-      <div class="flex flex-col items-start w-full max-w-5xl">
+      <div class="flex flex-col items-start w-full max-w-6xl">
         <h2 class="statement-line writing-text font-serif" id="line-1">
           A experiência começa <span class="highlight">agora.</span>
           <span class="fill-layer" id="fill-1">A experiência começa <span class="highlight">agora.</span></span>
@@ -224,65 +313,65 @@
     </section>
 
     <section
-      class="relative min-h-[100dvh] w-full flex items-center justify-center py-24 px-6 md:px-10 overflow-hidden">
+      class="relative min-h-[100dvh] w-full flex items-center justify-center py-32 px-6 md:px-12 overflow-hidden">
       <div class="absolute inset-0 bg-purple-900/10 blur-[150px] rounded-full scale-50 pointer-events-none"></div>
 
-      <div class="container mx-auto relative z-10 flex flex-col justify-center h-full">
-        <div class="text-center mb-12 md:mb-16 reveal">
-          <span class="text-purple-500 font-bold tracking-[0.4em] uppercase text-[10px] mb-4 block">A Vantagem
+      <div class="container mx-auto relative z-10 flex flex-col justify-center h-full max-w-7xl">
+        <div class="text-center mb-16 md:mb-24 reveal">
+          <span class="text-purple-500 font-bold tracking-[0.4em] uppercase text-[10px] mb-6 block">A Vantagem
             Privé</span>
           <h2 class="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter">
             O padrão que <span class="text-gradient font-serif italic font-normal">nos define.</span>
           </h2>
         </div>
 
-        <div class="bento-grid">
-          <div class="bento-card bento-large">
-            <svg class="bento-icon top-0 right-0 w-64 h-64 -mt-10 -mr-10 text-purple-500" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="0.5">
+        <div class="bento-grid interactive-hover" id="cards-container">
+          <div class="bento-card bento-large group">
+            <svg class="bento-icon top-0 right-0 w-80 h-80 -mt-16 -mr-16 text-white" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="0.3">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
             <div class="h-full flex flex-col justify-end relative z-10">
-              <div class="text-6xl lg:text-8xl font-black text-white mb-4 lg:mb-6">100%</div>
-              <h3 class="text-2xl lg:text-4xl font-bold mb-3 text-white">Autenticidade Garantida</h3>
-              <p class="text-gray-400 text-base lg:text-lg leading-relaxed max-w-md">Não existe margem para dúvida. Cada
-                sneaker do nosso acervo passa por um rigoroso processo de Legit Check antes de chegar às suas mãos. Sua
-                segurança é nosso ativo mais valioso.</p>
+              <div class="text-7xl lg:text-9xl font-black text-white mb-6 tracking-tighter">100%</div>
+              <h3 class="text-3xl lg:text-5xl font-bold mb-4 text-white tracking-tight">Autenticidade Garantida</h3>
+              <p class="text-white/60 text-lg lg:text-xl leading-relaxed max-w-lg font-light">Não existe margem para
+                dúvida. Cada sneaker passa por um rigoroso processo de Legit Check. Sua segurança é nosso ativo mais
+                valioso.</p>
             </div>
           </div>
 
           <div class="bento-card group">
-            <div class="absolute top-8 right-8 flex items-center gap-2">
-              <span class="relative flex h-3 w-3">
+            <div class="absolute top-8 right-8 flex items-center gap-3">
+              <span class="relative flex h-2 w-2">
                 <span
                   class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-3 w-3 bg-purple-500"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
               </span>
-              <span class="text-[10px] uppercase tracking-widest text-purple-500 font-bold">Fast-Track</span>
+              <span class="text-[9px] uppercase tracking-[0.2em] text-white/50 font-bold">Fast-Track</span>
             </div>
             <div class="h-full flex flex-col justify-end">
-              <h3 class="text-xl lg:text-2xl font-bold mb-2 text-white">Logística VIP</h3>
-              <p class="text-gray-400 text-sm leading-relaxed">Operação centralizada em Minas Gerais. Despacho
-                prioritário para que a exclusividade chegue mais rápido até você.</p>
+              <h3 class="text-2xl font-bold mb-3 text-white tracking-tight">Logística VIP</h3>
+              <p class="text-white/50 text-sm leading-relaxed font-light">Operação centralizada. Despacho prioritário
+                para que a exclusividade chegue imediatamente até você.</p>
             </div>
           </div>
 
-          <div class="bento-card group border-purple-500/20"
-            style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, transparent 100%);">
+          <div class="bento-card group border-white/5"
+            style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, transparent 100%);">
             <div
-              class="absolute top-[-20px] right-[-10px] text-8xl lg:text-9xl font-black text-white/5 group-hover:text-purple-500/10 transition-colors duration-500 italic">
+              class="absolute top-[-30px] right-[-10px] text-8xl lg:text-9xl font-serif font-normal text-white/5 group-hover:text-purple-500/10 transition-colors duration-700 italic">
               2x
             </div>
             <div class="h-full flex flex-col justify-end relative z-10">
-              <div class="inline-flex mb-4">
+              <div class="inline-flex mb-5">
                 <span
-                  class="bg-purple-500/20 text-purple-400 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-purple-500/30">
+                  class="bg-white/5 text-white/80 text-[9px] font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full border border-white/10">
                   Membros Apenas
                 </span>
               </div>
-              <h3 class="text-xl lg:text-2xl font-bold mb-2 text-white">Buy 1, Get 2</h3>
-              <p class="text-gray-400 text-sm leading-relaxed">A escala que o seu acervo merece. Condição agressiva
-                liberada unicamente para nossa base VIP.</p>
+              <h3 class="text-2xl font-bold mb-3 text-white tracking-tight">Buy 1, Get 2</h3>
+              <p class="text-white/50 text-sm leading-relaxed font-light">A escala que o seu acervo merece. Condição
+                agressiva liberada unicamente para nossa base VIP.</p>
             </div>
           </div>
         </div>
@@ -290,35 +379,36 @@
     </section>
 
     <section id="ctaSection"
-      class="relative min-h-[100dvh] w-full flex items-center justify-center py-24 px-6 md:px-10 overflow-hidden">
-      <div class="container mx-auto grid lg:grid-cols-2 gap-12 lg:gap-20 items-center relative z-10 w-full">
+      class="relative min-h-[100dvh] w-full flex items-center justify-center py-24 px-6 md:px-12 overflow-hidden">
+      <div class="container mx-auto grid lg:grid-cols-2 gap-16 lg:gap-24 items-center relative z-10 w-full max-w-7xl">
         <div class="flex flex-col text-center lg:text-left">
-          <h2 class="text-5xl md:text-7xl lg:text-8xl font-black leading-tight mb-6 flex flex-col">
+          <h2 class="text-5xl md:text-7xl lg:text-[6rem] font-black leading-[0.9] mb-8 flex flex-col uppercase">
             <span class="reveal block">JOIN THE</span>
-            <span class="reveal block text-gradient font-serif italic font-normal">Inner Circle.</span>
+            <span class="reveal block text-gradient font-serif italic font-normal capitalize">Inner Circle.</span>
           </h2>
-          <p class="reveal text-gray-400 text-lg md:text-xl max-w-md mx-auto lg:mx-0">
-            O acesso é restrito. Dê o próximo passo e eleve o seu padrão.
+          <p class="reveal text-white/50 text-lg md:text-xl max-w-md mx-auto lg:mx-0 font-light leading-relaxed">
+            O acesso é restrito e fortemente curado. Dê o próximo passo e eleve o seu padrão no jogo.
           </p>
         </div>
 
         <div
-          class="prive-card p-8 md:p-12 lg:p-16 rounded-2xl reveal-cta text-center flex flex-col items-center justify-center w-full max-w-lg mx-auto">
-          <div class="w-16 h-16 bg-purple-500/10 rounded-full flex items-center justify-center mb-6">
-            <svg class="w-8 h-8 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          class="prive-card p-10 md:p-14 lg:p-20 rounded-3xl reveal-cta text-center flex flex-col items-center justify-center w-full mx-auto interactive-hover">
+          <div class="w-20 h-20 bg-white/5 border border-white/10 rounded-full flex items-center justify-center mb-8">
+            <svg class="w-8 h-8 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                 d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
           </div>
-          <h3 class="text-2xl md:text-3xl font-bold mb-4 text-white">Acesso Exclusivo</h3>
-          <p class="text-gray-400 mb-8 max-w-sm text-sm md:text-base">
-            Fale diretamente com um de nossos consultores para garantir seu convite.
+          <h3 class="text-3xl md:text-4xl font-bold mb-4 text-white tracking-tight">Acesso Exclusivo</h3>
+          <p class="text-white/50 mb-10 max-w-sm text-sm md:text-base font-light leading-relaxed">
+            Fale diretamente com um de nossos consultores para avaliar seu perfil e garantir seu convite.
           </p>
 
           <a href="https://wa.me/5562982431628?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20acesso%20ao%20C%C3%ADrculo%20VIP%20da%20Arise%20Priv%C3%A9."
-            target="_blank" rel="noopener noreferrer" class="btn-prive w-full">
+            target="_blank" rel="noopener noreferrer" class="btn-prive w-full group">
             Falar com Consultor
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              class="group-hover:translate-x-1 transition-transform">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
@@ -329,16 +419,21 @@
   </main>
 
   <footer
-    class="py-12 border-t border-white/5 text-center opacity-40 hover:opacity-100 transition-opacity duration-500">
-    <div class="font-serif italic text-2xl mb-2">Arise Privé</div>
-    <p class="text-[9px] tracking-[0.6em] uppercase font-bold text-white">The Pinnacle of Footwear Engineering</p>
+    class="py-12 border-t border-white/5 text-center opacity-30 hover:opacity-100 transition-opacity duration-700">
+    <div class="font-serif italic text-2xl mb-3">Arise Privé</div>
+    <p class="text-[8px] tracking-[0.5em] uppercase font-bold text-white/70">The Pinnacle of Footwear Engineering</p>
   </footer>
 
   <script>
-    // LENIS SMOOTH SCROLL
+    // 1. LENIS SMOOTH SCROLL
     const lenis = new Lenis({
       duration: 1.5,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 2,
     });
 
     function raf(time) {
@@ -347,22 +442,74 @@
     }
     requestAnimationFrame(raf);
 
-    // GSAP REGISTROS E ANIMAÇÕES
-    gsap.registerPlugin(ScrollTrigger);
+    // 2. CURSOR CUSTOMIZADO EFEITO MAGNÉTICO
+    const cursor = document.getElementById('cursor');
+    const hoverables = document.querySelectorAll('a, button, .interactive-hover');
 
-    // Hero Anim
-    const tlHero = gsap.timeline({ delay: 0.2 });
-    tlHero.from(".hero-anim", {
-      y: 60,
-      skewY: 3,
-      opacity: 0,
-      duration: 1.2,
-      stagger: 0.15,
-      ease: "power3.out"
+    document.addEventListener('mousemove', (e) => {
+      gsap.to(cursor, {
+        x: e.clientX,
+        y: e.clientY,
+        duration: 0.15,
+        ease: "power2.out"
+      });
     });
 
+    hoverables.forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+    });
+
+    // 3. EFEITO DE LUZ NOS CARDS BENTO
+    document.getElementById("cards-container").onmousemove = e => {
+      for (const card of document.getElementsByClassName("bento-card")) {
+        const rect = card.getBoundingClientRect(),
+          x = e.clientX - rect.left,
+          y = e.clientY - rect.top;
+        card.style.setProperty("--mouse-x", `${x}px`);
+        card.style.setProperty("--mouse-y", `${y}px`);
+      };
+    }
+
+    // 4. GSAP REGISTROS E ANIMAÇÕES
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Timeline do Preloader e Hero
+    const tlPreload = gsap.timeline();
+
+    lenis.stop();
+
+    tlPreload.fromTo("#preloader-text",
+      { y: 50, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1.2, ease: "power4.out", delay: 0.2 }
+    )
+      .to("#preloader-text", { y: -50, opacity: 0, duration: 0.8, ease: "power4.in", delay: 0.5 })
+      .to("#preloader", {
+        yPercent: -100,
+        duration: 1.2,
+        ease: "expo.inOut",
+        onComplete: () => {
+          lenis.start();
+        }
+      })
+      .fromTo(".video-zoom",
+        { scale: 1.2 },
+        { scale: 1, duration: 2, ease: "power3.out" },
+        "-=0.8"
+      )
+      .fromTo(".hero-text-inner",
+        { y: "100%" },
+        { y: "0%", duration: 1.2, stagger: 0.1, ease: "expo.out" },
+        "-=1.5"
+      )
+      .fromTo(".hero-anim:not(h1)",
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1.2, stagger: 0.2, ease: "power3.out" },
+        "-=1.0"
+      );
+
     // STORYTELLING EMPILHADO
-    gsap.set(".statement-line", { y: 50, opacity: 0 });
+    gsap.set(".statement-line", { y: 60, opacity: 0 });
 
     const tlStatement = gsap.timeline({
       scrollTrigger: {
@@ -370,27 +517,27 @@
         pin: true,
         start: "center center",
         end: "+=150%",
-        scrub: 1
+        scrub: 1.5
       }
     });
 
     tlStatement
       .to("#line-1", { y: 0, opacity: 1, duration: 1 })
-      .to("#fill-1", { width: "100%", duration: 2 })
+      .to("#fill-1", { width: "100%", duration: 2, ease: "none" })
       .to("#fill-1", { borderRightColor: "transparent", duration: 0.1 })
 
       .to("#line-2", { y: 0, opacity: 1, duration: 1 }, "-=0.5")
-      .to("#fill-2", { width: "100%", duration: 2 })
+      .to("#fill-2", { width: "100%", duration: 2, ease: "none" })
       .to("#fill-2", { borderRightColor: "transparent", duration: 0.1 })
 
       .to("#line-3", { y: 0, opacity: 1, duration: 1 }, "-=0.5")
-      .to("#fill-3", { width: "100%", duration: 2 })
+      .to("#fill-3", { width: "100%", duration: 2, ease: "none" })
       .to("#fill-3", { borderRightColor: "transparent", duration: 0.1 });
 
     // TEXTOS GERAIS REVEAL
     gsap.utils.toArray('.reveal').forEach(elem => {
       gsap.fromTo(elem,
-        { y: 50, opacity: 0 },
+        { y: 60, opacity: 0, filter: "blur(10px)" },
         {
           scrollTrigger: {
             trigger: elem,
@@ -398,40 +545,43 @@
           },
           y: 0,
           opacity: 1,
-          duration: 1.2,
-          ease: "power3.out"
+          filter: "blur(0px)",
+          duration: 1.5,
+          ease: "expo.out"
         }
       );
     });
 
     // BENTO CARDS REVEAL
     gsap.fromTo(".bento-card",
-      { y: 60, opacity: 0 },
+      { y: 80, opacity: 0, scale: 0.95 },
       {
         scrollTrigger: {
           trigger: ".bento-grid",
-          start: "top 85%"
+          start: "top 80%"
         },
         y: 0,
         opacity: 1,
+        scale: 1,
         duration: 1.2,
         stagger: 0.15,
-        ease: "power3.out"
+        ease: "expo.out"
       }
     );
 
     // CTA CARD REVEAL
     gsap.fromTo(".reveal-cta",
-      { y: 80, opacity: 0 },
+      { y: 100, opacity: 0, rotateX: 10 },
       {
         scrollTrigger: {
           trigger: ".reveal-cta",
-          start: "top 80%"
+          start: "top 75%"
         },
         y: 0,
         opacity: 1,
-        duration: 1.2,
-        ease: "power3.out"
+        rotateX: 0,
+        duration: 1.5,
+        ease: "expo.out"
       }
     );
   </script>
