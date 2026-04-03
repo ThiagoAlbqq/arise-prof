@@ -147,12 +147,10 @@
 
     /* --- SESSÃO 2: TEXTOS EMPILHADOS --- */
     .writing-text {
-      /* CORREÇÃO APLICADA AQUI: clamp configurado para nunca vazar no mobile */
       font-size: clamp(1rem, 4.5vw, 5.5rem);
       color: rgba(255, 255, 255, 0.08);
       position: relative;
       white-space: nowrap;
-      /* Mantém em uma linha para o efeito GSAP funcionar perfeito */
       margin-bottom: 0.2rem;
       letter-spacing: -0.02em;
     }
@@ -209,17 +207,18 @@
       }
     }
 
+    /* CORREÇÃO DO EFEITO HOVER E BRILHO */
     .bento-card::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(139, 92, 246, 0.06), transparent 40%);
+      background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(139, 92, 246, 0.06), transparent 40%);
       opacity: 0;
       transition: opacity 0.5s;
-    }
-
-    .bento-card:hover::before {
-      opacity: 1;
+      pointer-events: none;
+      /* Garante que o brilho não bloqueie toques */
+      transform: translateZ(0);
+      /* Força a aceleração de hardware no mobile */
     }
 
     .bento-icon {
@@ -229,9 +228,16 @@
       pointer-events: none;
     }
 
-    .bento-card:hover .bento-icon {
-      opacity: 0.1;
-      transform: scale(1.1) rotate(-5deg);
+    /* Só ativa os efeitos de brilho e movimento se o dispositivo tiver um MOUSE */
+    @media (hover: hover) and (pointer: fine) {
+      .bento-card:hover::before {
+        opacity: 1;
+      }
+
+      .bento-card:hover .bento-icon {
+        opacity: 0.1;
+        transform: scale(1.1) rotate(-5deg);
+      }
     }
 
     /* --- FORMULÁRIO/CTA --- */
